@@ -513,6 +513,11 @@
 
     let GLOBAL_BLOCKED_DATA = { full: [], starcraft: [], dt392: [], room: [] };
 
+    // 手動封鎖日期（格式 "YYYY-MM-DD"），這些日期所有類型都無法訂
+    const MANUAL_BLOCKED_DATES = [
+      "2026-12-30", "2026-12-31", "2027-01-01", "2027-01-02"
+    ];
+
     // ⚠️ 請確認這是您最新的網址
     const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwE4JzNMfmaLDF997ZphXIZklweAqwkKiij-jueG_AhQHGuiV1mAHaUG70zt2RLWpjo7g/exec";
 
@@ -677,7 +682,9 @@
         .then(response => { if (!response.ok) throw new Error("Network response was not ok"); return response.json(); })
         .then(data => {
           if (data.msg && data.msg !== "") { const marquee = document.getElementById('marquee-text'); if (marquee) marquee.innerText = data.msg; }
-          if (data.blockedDates) { GLOBAL_BLOCKED_DATA = data.blockedDates; updateCalendarBlocking(); }
+          if (data.blockedDates) { GLOBAL_BLOCKED_DATA = data.blockedDates; }
+          GLOBAL_BLOCKED_DATA.full = [...new Set([...(GLOBAL_BLOCKED_DATA.full || []), ...MANUAL_BLOCKED_DATES])];
+          updateCalendarBlocking();
         })
         .catch(error => { console.error('資料讀取失敗:', error); });
     };
@@ -1230,7 +1237,7 @@
                 alert("⚠️ 很抱歉！您選擇的日期剛剛已被其他客戶預訂。\n\n系統將重新載入可預訂日期，請重新選擇！");
                 fetch(GOOGLE_SCRIPT_URL)
                   .then(r => r.json())
-                  .then(d => { if (d.blockedDates) { GLOBAL_BLOCKED_DATA = d.blockedDates; updateCalendarBlocking(); } })
+                  .then(d => { if (d.blockedDates) { GLOBAL_BLOCKED_DATA = d.blockedDates; } GLOBAL_BLOCKED_DATA.full = [...new Set([...(GLOBAL_BLOCKED_DATA.full || []), ...MANUAL_BLOCKED_DATES])]; updateCalendarBlocking(); })
                   .catch(() => {});
                 const picker = document.querySelector('#dateRange')._flatpickr;
                 if (picker) picker.clear();
