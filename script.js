@@ -483,7 +483,7 @@ function calculateTotal() {
       if (hour >= 20) { isNightRush = true; }
   }
 
-  hideElements(['rowAddons', 'rowRush', 'rowAC', 'rowTribal', 'rowUnitInfo']);
+  hideElements(['rowAddons', 'rowRush', 'rowAC', 'rowTribal', 'rowUnitInfo', 'rowLongStay']);
   const discountRow = document.getElementById('discountPrice')?.parentElement;
   if (discountRow) discountRow.classList.remove('hidden');
 
@@ -530,19 +530,19 @@ function calculateTotal() {
   if (nights >= 7 && !type.includes('full') && type !== 'car_bed_vip') {
       let lsConfig = { 'tent': {7: 3000, 14: 5000, 21: 5500, 30: 6000}, 'car': {7: 3000, 14: 5000, 21: 5500, 30: 6000}, 'solo': {7: 3000, 14: 5000, 21: 5500, 30: 6000}, 'moto': {7: 3000, 14: 5000, 21: 5500, 30: 6000},
                        'camper': {7: 4000, 14: 6500, 21: 7500, 30: 9000}, 'starcraft': {7: 8600, 14: 12000, 21: 12500, 30: 13000}, 'dt392': {7: 8400, 14: 11900, 21: 12000, 30: 12000}, 'room': {7: 9100, 14: 14000, 21: 16500, 30: 19800} };
-
+      const lsTierNames = {7: '一週方案', 14: '兩週方案', 21: '三週方案', 30: '一個月方案'};
       if (lsConfig[type]) {
           isLongStay = true;
           let pricingTier = nights >= 30 && lsConfig[type][30] ? 30 : (nights >= 21 && lsConfig[type][21] ? 21 : (nights >= 14 && lsConfig[type][14] ? 14 : 7));
           let extraNights = nights % pricingTier;
           let tierCount = Math.floor(nights / pricingTier);
-          
           basePrice = (lsConfig[type][pricingTier] * tierCount) * qty;
-          
-          // 如果有無法被長住專案整除的天數，剩餘天數依平日價計算
           if (extraNights > 0) {
               basePrice += (extraNights * (config.rates['weekday'] || 0)) * qty;
           }
+          const infoEl = document.getElementById('longStayInfo');
+          if (infoEl) infoEl.innerText = '（' + lsTierNames[pricingTier] + ' × ' + tierCount + ' 組，每組 NT$' + lsConfig[type][pricingTier].toLocaleString() + (extraNights > 0 ? '，另加 ' + extraNights + ' 晚平日價' : '') + '）';
+          showElements(['rowLongStay']);
       }
   }
 
