@@ -80,30 +80,80 @@ const TRANSLATIONS = {
     opt_inc_dt392: "(含 大馳 DT392)", opt_inc_starcraft: "(含 StarCraft 美式復古拖車)", opt_inc_room: "(含 錄托邦民宿房間)", opt_inc_both_rv: "(含 StarCraft + DT392)", opt_inc_room_starcraft: "(含 StarCraft + 民宿房間)", opt_inc_room_dt392: "(含 DT392 + 民宿房間)", opt_group_contact: "(團體請洽官方)"
   },
   en: {
-    loading: "Loading...", calc_title: "🌲 Camping Calculator", basic_unit: "Unit: 4 pax / 1 car / 1 tent",
-    important_notice: "Important Notice:", checkin_time_val: "⏰ Check-in: After 14:00", checkin_time_val_room: "🏡 Check-in: After 15:00",
-    dont_early: "(No early check-in)", eco_policy_label: "Eco-friendly:", eco_policy_desc: "No disposable amenities.",
-    label_type: "Type:", select_placeholder: "Select...", label_unit_qty: "Quantity:",
-    group_camping: "⛺ Camping", group_rental: "🚐 Rental", group_full: "🎉 Full Booking", group_venue: "🎪 Venue", group_bike: "🚲 Services",
-    label_date: "Date:", date_placeholder: "Select dates...", label_time: "Time:", time_placeholder: "Select time...",
-    label_nights: "Nights:", addon_title: "➕ Add-ons",
-    btn_calc: "Calculate", btn_reset: "Reset", result_title: "Result",
+    loading: "Loading...", calc_title: "🌲 Camping Fee Calculator", basic_unit: "Unit: 4 pax / 1 car / 1 tent / 1 canopy",
+    important_notice: "Important Notice:", checkin_time_label: "Check-in:", checkin_time_val: "⏰ Campsite Check-in: After 14:00 (No early arrivals)", checkin_time_val_room: "🏡 B&B Check-in: After 15:00 (Early luggage drop allowed, please notify us)",
+    dont_early: "(No early check-in)", eco_policy_label: "Eco Policy:", eco_policy_desc: "♻️ Eco-friendly: No disposable amenities (please bring your own towel & toothbrush)",
+    label_type: "Type:", select_placeholder: "Select type...", label_unit_qty: "Quantity (tent/car/room):",
+    group_camping: "⛺ Camping Mode", group_rental: "🚐 Equipment-Free Rental / B&B", group_full: "🎉 Full Venue Booking", group_venue: "🎪 Venue Hourly Rental", group_bike: "🚲 Services",
+    opt_tent: "Self-pitched Tent", opt_moto: "Moto / Bike Camping", opt_solo: "Solo Tent", opt_car: "Car Camping / Hitch Trailer", opt_camper: "Self-propelled RV / Caravan",
+    opt_starcraft: "Lutopia StarCraft Vintage RV", opt_dt392: "Lutopia DT392 Camping Trailer", opt_room: "Lutopia B&B Room",
+    opt_full_basic: "Venue Only", opt_full_vans: "Venue + 2 RVs", opt_full_all: "Venue + 2 RVs + Room", opt_venue_hourly: "Venue Hourly Rental", opt_bicycle: "Bicycle Rental",
+    label_date: "Date:", date_placeholder: "Click to select dates...", label_time: "Estimated arrival / pick-up time:", time_placeholder: "Select time...",
+    label_nights: "Nights (auto):", label_rental_scheme: "Rental Hours:", label_bike_qty: "Quantity:", label_bike_scheme: "Rental Plan:",
+    addon_title: "➕ Add-ons (People / Visitors)", label_extra_people: "Extra Person (+$300/person)", label_visitor: "Visitor ($100/person, leave by 23:00):",
+    cb_night_rush: "Night Arrival (20:00–23:00 check-in)", cb_ac: "AC Usage (+$100/night)", cb_pet: "Bring Pet (+$100/night)",
+    btn_calc: "Calculate", btn_reset: "Reset", result_title: "Estimate",
     res_base: "Base Price:", res_addon: "Add-ons:", res_rush: "Night Rush:", res_ac: "AC Fee:", res_discount: "Discount:", res_total: "Total:",
-    customer_info_title: "📝 Customer Info", btn_submit: "Submit Order",
-    confirm_room_policy: "🛑【Please Confirm】\n\n1. Check-in: After 15:00.\n2. Eco-friendly: No disposable amenities.\n\nDo you accept and wish to proceed?"
+    customer_info_title: "📝 Booking Details", ph_name: "Your Name (required)", ph_phone: "Phone Number (required)", ph_note: "Notes (e.g. camping info, cyclist height...)", btn_submit: "🚀 Confirm & Submit", alert_fill: "Please fill in your name and phone number.",
+    confirm_room_policy: "🛑【Please Confirm Before Booking】\n\n1. 🏡 B&B Check-in: After 15:00\n   (Early luggage drop OK, please notify us)\n\n2. ♻️ Eco-friendly: No disposable amenities\n   (Please bring your own towel & toothbrush)\n\nDo you accept and wish to proceed?",
+    rule_title_basic: "🔷 Pricing & Camp Rules", rule_sub_price: "💰 Site Pricing", rule_li_unit: "Basic Unit: 4 pax / 1 car / 1 tent / 1 canopy", rule_li_add_person: "Extra Person: +$300/person (Free for under Grade 1)", rule_li_add_car: "Extra Car: +$300/car (trailers excluded)", rule_li_visitor: "Visitor: $100/person, must leave by 23:00",
+    rule_sub_tent: "⛺ Tent & AC Rules", rule_li_big_tent: "Large Tents: Please book 2 spots for large tents", rule_li_ac_fee: "AC Usage: +$100/night for in-car or in-tent AC", rule_li_warning: "Unannounced large tents will be refused setup on-site.",
+    rule_sub_rush: "🌙 Night Arrival", rule_li_rush_time: "Time: Arrive after 20:00, set up by 23:30", rule_li_rush_price: "Fee: Varies by site type. Please use the calculator.", rule_li_rush_rv: "🚐 Self-driven RV night arrival: 20% discount",
+    rule_noise_title: "🚫 Noise Policy (Strictly Enforced)", rule_noise_head: "⚠️ After 22:30 Strictly Prohibited:", rule_noise_list: "❌ Karaoke ❌ Playing Music ❌ Loud Noise", rule_noise_punish: "‼️ Violators will be asked to leave ‼️ No refund",
+    rule_title_policy: "⚠️ Cancellation Policy & Payment", rule_sub_refund: "📅 Refund Policy", ref_14: "14+ days prior", ref_desc_14: "Full refund (less fee) or reschedule", ref_10: "10–13 days prior", ref_desc_10: "70% refund", ref_7: "7–9 days prior", ref_desc_7: "50% refund", ref_4: "4–6 days prior", ref_desc_4: "25% refund", ref_1: "1–3 days prior", ref_desc_1: "No refund",
+    pricing_title: "Exclusive Full-Venue Packages", pricing_desc: "Choose your size — special rates for weekdays, weekends & holidays",
+    plan_a_title: "Plan A: Venue Only", plan_b_title: "Plan B: Venue + RVs", plan_c_title: "Plan C: Luxury Full Package", btn_book_a: "Book Plan A", btn_book_b: "Book Plan B", btn_book_c: "Book Plan C",
+    opt_inc_dt392: "(incl. DT392)", opt_inc_starcraft: "(incl. StarCraft Vintage RV)", opt_inc_room: "(incl. B&B Room)", opt_inc_both_rv: "(incl. StarCraft + DT392)", opt_inc_room_starcraft: "(incl. StarCraft + Room)", opt_inc_room_dt392: "(incl. DT392 + Room)", opt_group_contact: "(Groups: Contact Us)",
+    confirm_submit: "⚠️ IMPORTANT: When arriving at the campsite, please DO NOT enter directly — call the owner first!\n\nConfirm your booking?",
+    alert_success: "🎉 Booking submitted!\n\n【Please complete bank transfer to secure your spot】\n🏦 Taiwan Cooperative Bank (006)\n💰 Account: 5492988007780\n\n⚠️ LINE will open — please paste the account number or send a screenshot to the owner for confirmation!",
+    alert_conflict: "⚠️ Sorry! The dates you selected were just booked by another customer.\n\nAvailable dates are reloading — please choose again.",
+    alert_select_date: "⚠️ Please select your dates first!",
+    alert_tribal_min: "⚠️ The Tribal Experience Package requires a minimum of 4 people.",
+    alert_no_5hr: "5-hour plan unavailable on holidays. Switching to 3-hour plan.",
+    alert_car_bed_id: "⚠️ Please enter your CarBed VIP member ID to enjoy the special rate.",
+    alert_connection_error: "Connection error. Please try again later.",
+    ls_applied: "🌊 Long Stay Plan Applied",
+    ls_tier_7: "1-Week Plan", ls_tier_14: "2-Week Plan", ls_tier_21: "3-Week Plan", ls_tier_30: "Monthly Plan",
+    ls_groups_prefix: " × NT$", ls_extra_text: ", plus ", ls_nights_text: " extra nights (weekday)",
+    guest_label_name: "Person {n} Name:", guest_label_type: "Person {n} Type:", guest_placeholder: "Name for unit {n}"
   },
   jp: {
-    loading: "読み込み中...", calc_title: "🌲 キャンプ料金計算", basic_unit: "単位：4人 / 1車 / 1テント",
-    important_notice: "重要なお知らせ：", checkin_time_val: "⏰ チェックイン：14:00以降", checkin_time_val_room: "🏡 チェックイン：15:00以降",
-    dont_early: "(アーリーチェックイン不可)", eco_policy_label: "エコポリシー：", eco_policy_desc: "使い捨てアメニティなし",
-    label_type: "タイプ：", select_placeholder: "選択...", label_unit_qty: "数量：",
-    group_camping: "⛺ キャンプ", group_rental: "🚐 レンタル", group_full: "🎉 貸切", group_venue: "🎪 会場", group_bike: "🚲 サービス",
-    label_date: "日付：", date_placeholder: "日付を選択...", label_time: "時間：", time_placeholder: "時間を選択...",
-    label_nights: "宿泊数：", addon_title: "➕ 追加オプション",
-    btn_calc: "計算する", btn_reset: "リセット", result_title: "計算結果",
-    res_base: "基本料金：", res_addon: "追加料金：", res_rush: "前泊料金：", res_ac: "エアコン：", res_discount: "割引：", res_total: "合計金額：",
-    customer_info_title: "📝 予約情報", btn_submit: "予約を確定する",
-    confirm_room_policy: "🛑【ご確認ください】\n\n1. チェックイン: 15:00以降。\n2. エコポリシー: 使い捨てアメニティなし。\n\n同意して予約を続行しますか？"
+    loading: "読み込み中...", calc_title: "🌲 キャンプ料金計算", basic_unit: "基本単位：4名 / 1台 / 1テント / 1タープ",
+    important_notice: "重要なお知らせ：", checkin_time_label: "チェックイン：", checkin_time_val: "⏰ チェックイン：14:00以降（早着不可）", checkin_time_val_room: "🏡 チェックイン：15:00以降（早めの荷物預かりは要連絡）",
+    dont_early: "（アーリーチェックイン不可）", eco_policy_label: "エコポリシー：", eco_policy_desc: "♻️ エコ宿泊：使い捨てアメニティなし（タオル・歯ブラシはご持参ください）",
+    label_type: "タイプ：", select_placeholder: "タイプを選択...", label_unit_qty: "数量（テント/車/部屋）：",
+    group_camping: "⛺ キャンプモード", group_rental: "🚐 装備なしレンタル / 民宿", group_full: "🎉 貸切宿泊", group_venue: "🎪 会場時間貸し", group_bike: "🚲 サービス",
+    opt_tent: "自分のテント設営", opt_moto: "バイク・自転車キャンプ", opt_solo: "ソロテント", opt_car: "車中泊・ヒッチトレーラー", opt_camper: "マイキャンピングカー（自走式）",
+    opt_starcraft: "錄托邦 StarCraft ビンテージRV", opt_dt392: "錄托邦 大馳 DT392 キャンピングカー", opt_room: "錄托邦 ゲストルーム",
+    opt_full_basic: "会場のみ", opt_full_vans: "会場 + RV 2台", opt_full_all: "会場 + RV 2台 + 部屋", opt_venue_hourly: "会場時間貸しレンタル", opt_bicycle: "自転車レンタル",
+    label_date: "日付：", date_placeholder: "日付を選択してください...", label_time: "到着 / 受け取り予定時間：", time_placeholder: "時間を選択...",
+    label_nights: "宿泊数（自動）：", label_rental_scheme: "レンタル時間プラン：", label_bike_qty: "台数：", label_bike_scheme: "レンタルプラン：",
+    addon_title: "➕ 追加オプション（人数 / 訪問者）", label_extra_people: "追加人数（+$300/名）", label_visitor: "訪問者（$100/名、23:00前退場）：",
+    cb_night_rush: "夜間到着（20:00〜23:00チェックイン）", cb_ac: "エアコン使用（+$100/泊）", cb_pet: "ペット同伴（+$100/泊）",
+    btn_calc: "計算する", btn_reset: "リセット", result_title: "料金見積もり",
+    res_base: "基本料金：", res_addon: "追加料金：", res_rush: "夜間到着料金：", res_ac: "エアコン料金：", res_discount: "割引：", res_total: "合計金額：",
+    customer_info_title: "📝 予約情報", ph_name: "お名前（必須）", ph_phone: "電話番号（必須）", ph_note: "その他ご要望", btn_submit: "🚀 予約を確定する", alert_fill: "お名前と電話番号をご入力ください。",
+    confirm_room_policy: "🛑【ご予約前にご確認ください】\n\n1. 🏡 チェックイン：15:00以降\n   （早めの荷物預かり可、事前にご連絡ください）\n\n2. ♻️ エコポリシー：使い捨てアメニティなし\n   （タオル・歯ブラシはご持参ください）\n\n同意して予約を続行しますか？",
+    rule_title_basic: "🔷 料金・キャンプ規則", rule_sub_price: "💰 サイト料金", rule_li_unit: "基本単位：4名 / 1台 / 1テント / 1タープ", rule_li_add_person: "追加人数：1名 +$300（小1以下無料）", rule_li_add_car: "追加車両：1台 +$300（トレーラー除く）", rule_li_visitor: "訪問者：$100/名、23:00前退場",
+    rule_sub_tent: "⛺ テント・エアコン規則", rule_li_big_tent: "大型テント：大型は2サイト予約してください", rule_li_ac_fee: "エアコン：車内・テント内使用で +$100/泊", rule_li_warning: "事前に大型テントの申告がない場合、現地で設営禁止となります。",
+    rule_sub_rush: "🌙 夜間到着サービス", rule_li_rush_time: "時間：20:00以降チェックイン、23:30までに設営完了", rule_li_rush_price: "料金：サイトによって異なります。計算機をご確認ください。", rule_li_rush_rv: "🚐 マイキャンピングカーの夜間到着は2割引",
+    rule_noise_title: "🚫 騒音規制（厳格に実施）", rule_noise_head: "⚠️ 22:30以降厳禁：", rule_noise_list: "❌ カラオケ ❌ 音楽再生 ❌ 大声・騒音", rule_noise_punish: "‼️ 違反者は退場を要求されます ‼️ 返金なし",
+    rule_title_policy: "⚠️ キャンセルポリシー・お支払い", rule_sub_refund: "📅 返金ポリシー", ref_14: "14日以上前", ref_desc_14: "全額返金（手数料除く）または日程変更", ref_10: "10〜13日前", ref_desc_10: "70%返金", ref_7: "7〜9日前", ref_desc_7: "50%返金", ref_4: "4〜6日前", ref_desc_4: "25%返金", ref_1: "1〜3日前", ref_desc_1: "返金不可",
+    pricing_title: "完全貸切パッケージ", pricing_desc: "人数に合ったプランをお選びください",
+    plan_a_title: "プラン A：会場のみ", plan_b_title: "プラン B：会場 + キャンピングカー", plan_c_title: "プラン C：豪華フルパッケージ", btn_book_a: "プラン A を予約", btn_book_b: "プラン B を予約", btn_book_c: "プラン C を予約",
+    opt_inc_dt392: "（DT392 含む）", opt_inc_starcraft: "（StarCraft 含む）", opt_inc_room: "（ゲストルーム含む）", opt_inc_both_rv: "（StarCraft + DT392 含む）", opt_inc_room_starcraft: "（StarCraft + ルーム含む）", opt_inc_room_dt392: "（DT392 + ルーム含む）", opt_group_contact: "（グループはお問い合わせください）",
+    confirm_submit: "⚠️ 重要：キャンプ場到着時は直接入場せず、まずオーナーにお電話ください！ご協力ありがとうございます🙏\n\n予約を確定しますか？",
+    alert_success: "🎉 ご予約が送信されました！\n\n【営業確保のため必ず振込みをお願いします】\n🏦 台湾合作金庫銀行 (006)\n💰 口座番号: 5492988007780\n\n⚠️ LINEが自動的に開きます。口座番号をコピーするか、スクリーンショットをオーナーに送信してください！",
+    alert_conflict: "⚠️ 申し訳ありません！選択した日程は他のお客様に予約されました。\n\n予約可能日を再読み込みしています — 再度選択してください。",
+    alert_select_date: "⚠️ 先に日付を選択してください！",
+    alert_tribal_min: "⚠️ 部族体験パッケージは最低4名様から承ります。",
+    alert_no_5hr: "祝日は5時間プランのご利用ができません。3時間プランに切り替えます。",
+    alert_car_bed_id: "⚠️ 優待料金をご利用の際はCarBed VIP会員番号をご入力ください。",
+    alert_connection_error: "接続エラーが発生しました。しばらくしてから再度お試しください。",
+    ls_applied: "🌊 長期滞在プランが適用されました",
+    ls_tier_7: "1週間プラン", ls_tier_14: "2週間プラン", ls_tier_21: "3週間プラン", ls_tier_30: "1ヶ月プラン",
+    ls_groups_prefix: "組 × NT$", ls_extra_text: "、追加 ", ls_nights_text: " 泊分の平日料金",
+    guest_label_name: "第{n}番目の代表者名：", guest_label_type: "第{n}番目のタイプ：", guest_placeholder: "第{n}番目の代表者名を入力"
   }
 };
 
@@ -426,13 +476,17 @@ function generateGuestInputs() {
   const container = document.getElementById('guestInputsContainer');
   const block = document.getElementById('guestListBlock');
   if (!container || !block) return;
+  const t = TRANSLATIONS[currentLang] || TRANSLATIONS['zh'];
 
   container.innerHTML = "";
   if (qty > 1) {
     block.classList.remove('hidden');
     for (let i = 2; i <= qty; i++) {
+      const lname = (t.guest_label_name || '第{n}位代表姓名：').replace('{n}', i);
+      const ltype = (t.guest_label_type || '第{n}位露營類型：').replace('{n}', i);
+      const lph = (t.guest_placeholder || '請輸入第{n}帳/車的代表姓名').replace('{n}', i);
       const div = document.createElement('div'); div.style.marginBottom = "10px";
-      div.innerHTML = `<label style="font-size:0.9rem; color:#555;">第 ${i} 位代表姓名：</label><input type="text" class="guest-name-input" placeholder="請輸入第 ${i} 帳/車的代表姓名" style="width:100%; padding:8px; border:1px solid #ddd; border-radius:4px; margin-bottom:6px;"><label style="font-size:0.9rem; color:#555;">第 ${i} 位露營類型：</label><select class="guest-type-select" style="width:100%; padding:8px; border:1px solid #ddd; border-radius:4px;"><option value="">請選擇類型...</option><option value="tent">自搭帳篷</option><option value="moto">機車、單車露營</option><option value="solo">單人小帳篷</option><option value="car">車宿、車泊、車露、加掛式車</option><option value="camper">自備拖車/自走式露營車</option><option value="starcraft">StarCraft 美式復古拖車</option><option value="dt392">大馳 DT392 露營車</option><option value="room">民宿房間</option></select>`;
+      div.innerHTML = `<label style="font-size:0.9rem; color:#555;">${lname}</label><input type="text" class="guest-name-input" placeholder="${lph}" style="width:100%; padding:8px; border:1px solid #ddd; border-radius:4px; margin-bottom:6px;"><label style="font-size:0.9rem; color:#555;">${ltype}</label><select class="guest-type-select" style="width:100%; padding:8px; border:1px solid #ddd; border-radius:4px;"><option value="">${t.select_placeholder || '請選擇類型...'}</option><option value="tent">${t.opt_tent || '自搭帳篷'}</option><option value="moto">${t.opt_moto || '機車、單車露營'}</option><option value="solo">${t.opt_solo || '單人小帳篷'}</option><option value="car">${t.opt_car || '車宿、車泊、車露、加掛式車'}</option><option value="camper">${t.opt_camper || '自備拖車/自走式露營車'}</option><option value="starcraft">${t.opt_starcraft || 'StarCraft 美式復古拖車'}</option><option value="dt392">${t.opt_dt392 || '大馳 DT392 露營車'}</option><option value="room">${t.opt_room || '民宿房間'}</option></select>`;
       container.appendChild(div);
     }
   } else { block.classList.add('hidden'); }
@@ -464,7 +518,8 @@ function toggleTribal() {
 }
 function validateTribalPeople() {
     const input = document.getElementById('tribalPeople');
-    if (!input.value || parseInt(input.value) < 4) { alert("⚠️ 部落慢活體驗包最低需 4 人成行！"); input.value = 4; }
+    const t = TRANSLATIONS[currentLang] || TRANSLATIONS['zh'];
+    if (!input.value || parseInt(input.value) < 4) { alert(t.alert_tribal_min || "⚠️ 部落慢活體驗包最低需 4 人成行！"); input.value = 4; }
 }
 
 // 依類型取得單一晚的費率（考量週日民宿特例）
@@ -486,10 +541,14 @@ function calculateTotal() {
   if (!config) { hideResult(); return; }
 
   const visitTime = document.getElementById('visitTime').value;
+  const nightRushCb = document.getElementById('isNightRush');
   let isNightRush = false;
-  if (visitTime && !document.getElementById('extraOptions').classList.contains('hidden')) {
-      const hour = parseInt(visitTime.split(':')[0]);
-      if (hour >= 20) { isNightRush = true; }
+  if (!document.getElementById('extraOptions').classList.contains('hidden')) {
+      if (visitTime) {
+          const hour = parseInt(visitTime.split(':')[0]);
+          if (hour >= 20) { isNightRush = true; }
+      }
+      if (nightRushCb && nightRushCb.checked) { isNightRush = true; }
   }
 
   hideElements(['rowAddons', 'rowRush', 'rowAC', 'rowTribal', 'rowUnitInfo', 'rowLongStay']);
@@ -539,7 +598,8 @@ function calculateTotal() {
   if (nights >= 7 && !type.includes('full') && type !== 'car_bed_vip') {
       let lsConfig = { 'tent': {7: 3000, 14: 5000, 21: 5500, 30: 6000}, 'car': {7: 3000, 14: 5000, 21: 5500, 30: 6000}, 'solo': {7: 3000, 14: 5000, 21: 5500, 30: 6000}, 'moto': {7: 3000, 14: 5000, 21: 5500, 30: 6000},
                        'camper': {7: 4000, 14: 6500, 21: 7500, 30: 9000}, 'starcraft': {7: 8600, 14: 12000, 21: 12500, 30: 13000}, 'dt392': {7: 8400, 14: 11900, 21: 12000, 30: 12000}, 'room': {7: 9100, 14: 14000, 21: 16500, 30: 19800} };
-      const lsTierNames = {7: '一週方案', 14: '兩週方案', 21: '三週方案', 30: '一個月方案'};
+      const tls = TRANSLATIONS[currentLang] || TRANSLATIONS['zh'];
+      const lsTierNames = {7: tls.ls_tier_7 || '一週方案', 14: tls.ls_tier_14 || '兩週方案', 21: tls.ls_tier_21 || '三週方案', 30: tls.ls_tier_30 || '一個月方案'};
       if (lsConfig[type]) {
           isLongStay = true;
           let pricingTier = nights >= 30 && lsConfig[type][30] ? 30 : (nights >= 21 && lsConfig[type][21] ? 21 : (nights >= 14 && lsConfig[type][14] ? 14 : 7));
@@ -550,7 +610,8 @@ function calculateTotal() {
               basePrice += (extraNights * (config.rates['weekday'] || 0)) * qty;
           }
           const infoEl = document.getElementById('longStayInfo');
-          if (infoEl) infoEl.innerText = '（' + lsTierNames[pricingTier] + ' × ' + tierCount + ' 組，每組 NT$' + lsConfig[type][pricingTier].toLocaleString() + (extraNights > 0 ? '，另加 ' + extraNights + ' 晚平日價' : '') + '）';
+          const extraText = extraNights > 0 ? (tls.ls_extra_text || '，另加 ') + extraNights + (tls.ls_nights_text || ' 晚平日價') : '';
+          if (infoEl) infoEl.innerText = '（' + lsTierNames[pricingTier] + ' × ' + tierCount + (tls.ls_groups_prefix || ' 組，每組 NT$') + lsConfig[type][pricingTier].toLocaleString() + extraText + '）';
           showElements(['rowLongStay']);
       }
   }
@@ -698,15 +759,14 @@ function calculateTotal() {
 
 function submitOrder() {
   // 修復 9: 驗證日期是否已選取
-  if (selectedDates.length < 1 && !['bicycle', 'venue_hourly'].includes(document.getElementById('campType').value)) {
-      alert("⚠️ 請先選擇預約日期！"); return;
-  }
-    
-  // 修復 7: 確保 Confirm 翻譯存在預設值
   const currentTranslations = TRANSLATIONS[currentLang] || TRANSLATIONS['zh'];
+  if (selectedDates.length < 1 && !['bicycle', 'venue_hourly'].includes(document.getElementById('campType').value)) {
+      alert(currentTranslations.alert_select_date || "⚠️ 請先選擇預約日期！"); return;
+  }
+
   const confirmMsg = currentTranslations.confirm_room_policy || TRANSLATIONS['zh'].confirm_room_policy;
 
-  if (!confirm("⚠️抵達營區入口時，請勿直接入場，請先撥電話告知營主！非常重要❗️感謝配合🙏\n\n確認送出訂單？")) return;
+  if (!confirm(currentTranslations.confirm_submit || TRANSLATIONS['zh'].confirm_submit)) return;
 
   const name = document.getElementById('customerName').value.trim();
   const phone = document.getElementById('customerPhone').value.trim();
@@ -741,7 +801,7 @@ function submitOrder() {
 
     if (typeValue === 'car_bed_vip') {
         const carBedId = document.getElementById('carBedId').value.trim();
-        if (!carBedId) { alert("⚠️ 請輸入「車床天地會員編號」才能享優惠價格喔！"); return; }
+        if (!carBedId) { alert(currentTranslations.alert_car_bed_id || "⚠️ 請輸入「車床天地會員編號」才能享優惠價格喔！"); return; }
         details += ` / 🆔車床編號:${carBedId} / ${document.getElementById('carBedPeople').value}人` + (document.getElementById('carBedTent').checked ? " (有搭帳)" : "");
     }
 
@@ -782,7 +842,7 @@ function submitOrder() {
     .then(response => response.json())
     .then(data => {
         if (data.status === 'conflict') {
-            alert("⚠️ 很抱歉！您選擇的日期剛剛已被其他客戶預訂。\n\n系統將重新載入可預訂日期，請重新選擇！");
+            alert(currentTranslations.alert_conflict || "⚠️ 很抱歉！您選擇的日期剛剛已被其他客戶預訂。\n\n系統將重新載入可預訂日期，請重新選擇！");
             fetch(GOOGLE_SCRIPT_URL)
               .then(r => r.json())
               .then(d => { if (d.blockedDates) { GLOBAL_BLOCKED_DATA = d.blockedDates; } GLOBAL_BLOCKED_DATA.full = [...new Set([...(GLOBAL_BLOCKED_DATA.full || []), ...MANUAL_BLOCKED_DATES])]; updateCalendarBlocking(); })
@@ -792,11 +852,11 @@ function submitOrder() {
             btn.innerText = originalText; btn.disabled = false;
             return;
         }
-        alert("🎉 預訂資料已送出！\n\n【請務必完成匯款以保留營位】\n🏦 合作金庫 (006)\n💰 帳號：5492988007780\n\n⚠️ 系統將自動開啟 LINE，請務必「貼上」剛剛複製的帳號或截圖回傳給營主確認！");
+        alert(currentTranslations.alert_success || "🎉 預訂資料已送出！\n\n【請務必完成匯款以保留營位】\n🏦 合作金庫 (006)\n💰 帳號：5492988007780\n\n⚠️ 系統將自動開啟 LINE，請務必「貼上」剛剛複製的帳號或截圖回傳給營主確認！");
         openLineApp(orderData);
         ['customerName', 'customerPhone', 'customerLine', 'customerNote', 'last5'].forEach(id => { const el = document.getElementById(id); if(el) el.value = ''; });
         btn.innerText = "✅ 完成"; setTimeout(() => { btn.innerText = originalText; btn.disabled = false; }, 3000);
-    }).catch(error => { console.error('Error:', error); alert("連線忙碌中，請稍後再試。"); btn.innerText = originalText; btn.disabled = false; });
+    }).catch(error => { console.error('Error:', error); alert(currentTranslations.alert_connection_error || "連線忙碌中，請稍後再試。"); btn.innerText = originalText; btn.disabled = false; });
 }
 
 function openLineApp(formData) {
