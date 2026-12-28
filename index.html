@@ -93,7 +93,7 @@
                     </p>
                     <ul style="margin: 0 0 0 20px; padding: 0; font-size: 0.95rem; line-height: 1.6;">
                         <li><span style="color:#d35400; font-weight:bold;">🏕️ 一般露營連住：</span> <strong style="color:red;">「 住幾晚，折幾百！(最高折 $500) 」</strong></li>
-                        <li style="list-style-type: none; margin-bottom: 8px;"><small style="color:#555; font-weight:bold;">👉 (連住 2 晚折 $200、3 晚折 $300... 最高折 $500！)</small></li>
+                        <li style="list-style-type: none; margin-bottom: 8px;"><small style="color:#555; font-weight:bold;">👉 (連住 2 晚折 $100、3 晚折 $200... 最高折 $500！)</small></li>
                         <li><span style="color:#6a1b9a; font-weight:bold;">🏡 免裝備住宿連住：</span> <strong style="color:red;">「 住越久，折越多！」</strong></li>
                         <li style="list-style-type: none; margin-bottom: 8px;"><small style="color:#555; font-weight:bold;">👉 (2 晚 95 折、3 晚 9 折、4 晚 85 折、5 晚起 8 折)</small></li>
                         <li><span style="color:#16a085; font-weight:bold;">🌊 滿 7 天自動升級長住專案：</span> <strong style="color:red;">「 系統自動套用包週/半月一口價 」</strong></li>
@@ -1239,7 +1239,7 @@
                   else if (nights === 3) discount += uBase * 0.10;
                   else if (nights === 2) discount += uBase * 0.05;
               } else if (uCfg.discountType === 'fixed_amount' || uCfg.discountType === 'fixed_amount_premium') {
-                  if (nights >= 2) discount += Math.min(nights * 100, 500);
+                  if (nights >= 2) discount += Math.min((nights - 1) * 100, 500);
               }
           }
       }

@@ -753,7 +753,7 @@ function calculateTotal() {
               else if (nights === 3) discount += uBase * 0.10;
               else if (nights === 2) discount += uBase * 0.05;
           } else if (uCfg.discountType === 'fixed_amount' || uCfg.discountType === 'fixed_amount_premium') {
-              if (nights >= 2) discount += Math.min(nights * 100, 500);
+              if (nights >= 2) discount += Math.min((nights - 1) * 100, 500);
           }
       }
   }
