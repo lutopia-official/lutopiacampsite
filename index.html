@@ -828,10 +828,20 @@
       const visitTimeSelect = document.getElementById('visitTime');
       if (visitTimeSelect) { cacheVisitTimeOptions(); visitTimeSelect.addEventListener('change', calculateTotal); }
 
+      // 先用快取立即顯示跑馬燈，避免等 Apps Script 冷啟動
+      try {
+        const cached = localStorage.getItem('lutopia_marquee');
+        if (cached) { const m = document.getElementById('marquee-text'); if (m) m.innerText = cached; }
+      } catch(e) {}
+
       fetch(GOOGLE_SCRIPT_URL)
         .then(response => { if (!response.ok) throw new Error("Network response was not ok"); return response.json(); })
         .then(data => {
-          if (data.msg && data.msg !== "") { const marquee = document.getElementById('marquee-text'); if (marquee) marquee.innerText = data.msg; }
+          if (data.msg && data.msg !== "") {
+            const marquee = document.getElementById('marquee-text');
+            if (marquee) marquee.innerText = data.msg;
+            try { localStorage.setItem('lutopia_marquee', data.msg); } catch(e) {}
+          }
           if (data.blockedDates) { GLOBAL_BLOCKED_DATA = data.blockedDates; }
           GLOBAL_BLOCKED_DATA.full = [...new Set([...(GLOBAL_BLOCKED_DATA.full || []), ...MANUAL_BLOCKED_DATES])];
           updateCalendarBlocking();
