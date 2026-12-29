@@ -78,7 +78,9 @@ const TRANSLATIONS = {
     rule_noise_title: "🚫 噪音管制 (嚴格執行)", rule_noise_head: "⚠️ 晚間 10:30 過後<br>非常嚴厲禁止使用：", rule_noise_list: "❌ 卡啦OK唱歌<br>❌ 放音樂<br>❌ 大聲喧嘩", rule_noise_punish: "‼️ 違者將強制要求離場 ‼️<br>🚫 並且不會退費",
     rule_title_policy: "⚠️ 住宿取消政策與付款", rule_sub_refund: "📅 取消退費標準", ref_14: "14天前", ref_desc_14: "退 100% (扣手續費) 或改期", ref_10: "10-13天前", ref_desc_10: "退 70% (2日內補差額)", ref_7: "7-9天前", ref_desc_7: "退 50%", ref_4: "4-6天前", ref_desc_4: "退 25%", ref_1: "1-3天前", ref_desc_1: "不退費",
     pricing_title: "全區獨享包場方案", pricing_desc: "選擇適合您的規模，平日/假日/連假皆有不同優惠", plan_a_title: "方案 A：純場地自由配", plan_b_title: "方案 B：場地 + 露營車", plan_c_title: "方案 C：豪華全配版", btn_book_a: "預約方案 A", btn_book_b: "預約方案 B", btn_book_c: "預約方案 C",
-    opt_inc_dt392: "(含 大馳 DT392)", opt_inc_starcraft: "(含 StarCraft 美式復古拖車)", opt_inc_room: "(含 錄托邦民宿房間)", opt_inc_both_rv: "(含 StarCraft + DT392)", opt_inc_room_starcraft: "(含 StarCraft + 民宿房間)", opt_inc_room_dt392: "(含 DT392 + 民宿房間)", opt_group_contact: "(團體請洽官方)"
+    opt_inc_dt392: "(含 大馳 DT392)", opt_inc_starcraft: "(含 StarCraft 美式復古拖車)", opt_inc_room: "(含 錄托邦民宿房間)", opt_inc_both_rv: "(含 StarCraft + DT392)", opt_inc_room_starcraft: "(含 StarCraft + 民宿房間)", opt_inc_room_dt392: "(含 DT392 + 民宿房間)", opt_group_contact: "(團體請洽官方)",
+    bar_title: " 附屬酒吧 🍹 吐煙怪獸水煙酒吧 (Toen Kaijyu Bar)",
+    bar_desc: "當夜幕低垂，營區化身為都蘭最Chill的角落。<br>無論是微醺調酒還是滿天星空，我們都在這等你。"
   },
   en: {
     loading: "Loading...", calc_title: "🌲 Camping Fee Calculator", basic_unit: "Unit: 4 pax / 1 car / 1 tent / 1 canopy",
@@ -131,6 +133,8 @@ const TRANSLATIONS = {
     ls_rule_3: "<strong>🔌 Power Usage:</strong> Tent/car spots include basic utilities. <strong>High-draw appliances (AC, heaters) are strictly prohibited</strong>; violations incur +$100/night.",
     ls_rule_4: "<strong>🧹 Housekeeping:</strong> No daily cleaning. Free linen change and basic tidy every 7 nights. Additional cleaning upon request: <strong>$500/session</strong>.",
     ls_rule_5: "<strong>📅 Booking Restriction:</strong> This plan is not available during Lunar New Year. Orders spanning CNY will be charged at standard rates.",
+    bar_title: " Affiliated Bar 🍹 Toen Kaijyu Hookah Bar",
+    bar_desc: "As night falls, the campsite transforms into Dulan's most chill corner.<br>Whether it's cocktails or a sky full of stars, we'll be here waiting for you.",
     guest_label_name: "Person {n} Name:", guest_label_type: "Person {n} Type:", guest_placeholder: "Name for unit {n}"
   },
   jp: {
@@ -184,6 +188,8 @@ const TRANSLATIONS = {
     ls_rule_3: "<strong>🔌 電力使用制限：</strong> テント/車中泊には基本電力が含まれます。<strong>高消費電力機器（エアコン・暖房器具）は厳禁</strong>で、違反は+$100/泊。",
     ls_rule_4: "<strong>🧹 清掃：</strong> 毎日の清掃はございません。7泊ごとに無料のシーツ交換と簡単な清掃を提供します。追加清掃は <strong>$500/回</strong>。",
     ls_rule_5: "<strong>📅 予約制限：</strong> 旧正月期間はこのプランをご利用いただけません。旧正月を含む予約は通常料金で計算されます。",
+    bar_title: " 併設バー 🍹 吐煙怪獸水煙酒吧 (Toen Kaijyu Bar)",
+    bar_desc: "夜が更けると、キャンプ場は都蘭で最もチルな場所に変わります。<br>カクテルでも星空の下でも、私たちはここでお待ちしています。",
     guest_label_name: "第{n}番目の代表者名：", guest_label_type: "第{n}番目のタイプ：", guest_placeholder: "第{n}番目の代表者名を入力"
   }
 };
