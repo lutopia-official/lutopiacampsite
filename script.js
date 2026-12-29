@@ -13,7 +13,7 @@ const MANUAL_BLOCKED_DATES = [
 
 // ⚠️ 請確認這是您最新的網址
 const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwE4JzNMfmaLDF997ZphXIZklweAqwkKiij-jueG_AhQHGuiV1mAHaUG70zt2RLWpjo7g/exec";
-const EASYCAMP_GAS_URL = "https://script.google.com/macros/s/AKfycbxTHNHOKAqCm9NxoRhGo8iozutmiWyxbtLb_Ks5HR6YGGIryLdvddUK89cdlitce6rB/exec";
+const EASYCAMP_GAS_URL = "https://script.google.com/macros/s/AKfycbwvrV8anZ5kT0coC2MVoy-W8fpPJJACHhcMv-1e0cHoXHMt6mMeWXo-Enta0ECu61ubug/exec";
 
 // ==========================================
 // 🛠️ 1. 系統優化工具函數 (Utility Functions)
@@ -312,10 +312,13 @@ window.onload = function () {
   fetch(EASYCAMP_GAS_URL)
     .then(function(r) { return r.json(); })
     .then(function(data) {
-      if (data.ok && data.dates && data.dates.length > 0) {
-        var ecDates = data.dates.map(function(d) { return d.checkin; }).filter(Boolean);
-        GLOBAL_BLOCKED_DATA.starcraft = [...new Set([...(GLOBAL_BLOCKED_DATA.starcraft || []), ...ecDates])];
-        GLOBAL_BLOCKED_DATA.dt392 = [...new Set([...(GLOBAL_BLOCKED_DATA.dt392 || []), ...ecDates])];
+      if (data.ok) {
+        if (data.starcraft && data.starcraft.length > 0) {
+          GLOBAL_BLOCKED_DATA.starcraft = [...new Set([...(GLOBAL_BLOCKED_DATA.starcraft || []), ...data.starcraft])];
+        }
+        if (data.dt392 && data.dt392.length > 0) {
+          GLOBAL_BLOCKED_DATA.dt392 = [...new Set([...(GLOBAL_BLOCKED_DATA.dt392 || []), ...data.dt392])];
+        }
         updateCalendarBlocking();
       }
     })
