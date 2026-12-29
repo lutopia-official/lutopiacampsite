@@ -13,6 +13,7 @@ const MANUAL_BLOCKED_DATES = [
 
 // ⚠️ 請確認這是您最新的網址
 const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwE4JzNMfmaLDF997ZphXIZklweAqwkKiij-jueG_AhQHGuiV1mAHaUG70zt2RLWpjo7g/exec";
+const EASYCAMP_GAS_URL = "https://script.google.com/macros/s/AKfycbxTHNHOKAqCm9NxoRhGo8iozutmiWyxbtLb_Ks5HR6YGGIryLdvddUK89cdlitce6rB/exec";
 
 // ==========================================
 // 🛠️ 1. 系統優化工具函數 (Utility Functions)
@@ -306,6 +307,19 @@ window.onload = function () {
       updateCalendarBlocking();
     })
     .catch(error => { console.error('資料讀取失敗:', error); });
+
+  // 露營樂訂單封鎖 (StarCraft & DT392 各一台，以露營樂為優先)
+  fetch(EASYCAMP_GAS_URL)
+    .then(function(r) { return r.json(); })
+    .then(function(data) {
+      if (data.ok && data.dates && data.dates.length > 0) {
+        var ecDates = data.dates.map(function(d) { return d.checkin; }).filter(Boolean);
+        GLOBAL_BLOCKED_DATA.starcraft = [...new Set([...(GLOBAL_BLOCKED_DATA.starcraft || []), ...ecDates])];
+        GLOBAL_BLOCKED_DATA.dt392 = [...new Set([...(GLOBAL_BLOCKED_DATA.dt392 || []), ...ecDates])];
+        updateCalendarBlocking();
+      }
+    })
+    .catch(function(e) { console.warn('露營樂資料讀取失敗:', e); });
 };
 
 let hasShownDateNotice = false;
@@ -413,6 +427,9 @@ function toggleInputs() {
 
   unitQtySelect.innerHTML = `<option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option>`;
 
+  if (type === 'starcraft' || type === 'dt392') {
+    unitQtySelect.innerHTML = '<option value="1">1</option>';
+  }
   if (!unitQtySelect.value) { unitQtySelect.value = 1; }
 
   // 隱藏區塊
