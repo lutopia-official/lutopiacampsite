@@ -80,7 +80,13 @@ const TRANSLATIONS = {
     pricing_title: "全區獨享包場方案", pricing_desc: "選擇適合您的規模，平日/假日/連假皆有不同優惠", plan_a_title: "方案 A：純場地自由配", plan_b_title: "方案 B：場地 + 露營車", plan_c_title: "方案 C：豪華全配版", btn_book_a: "預約方案 A", btn_book_b: "預約方案 B", btn_book_c: "預約方案 C",
     opt_inc_dt392: "(含 大馳 DT392)", opt_inc_starcraft: "(含 StarCraft 美式復古拖車)", opt_inc_room: "(含 錄托邦民宿房間)", opt_inc_both_rv: "(含 StarCraft + DT392)", opt_inc_room_starcraft: "(含 StarCraft + 民宿房間)", opt_inc_room_dt392: "(含 DT392 + 民宿房間)", opt_group_contact: "(團體請洽官方)",
     bar_title: " 附屬酒吧 🍹 吐煙怪獸水煙酒吧 (Toen Kaijyu Bar)",
-    bar_desc: "當夜幕低垂，營區化身為都蘭最Chill的角落。<br>無論是微醺調酒還是滿天星空，我們都在這等你。"
+    bar_desc: "當夜幕低垂，營區化身為都蘭最Chill的角落。<br>無論是微醺調酒還是滿天星空，我們都在這等你。",
+    tribal_title: "<i class='fas fa-leaf'></i> 加值行程：部落慢活 3天2夜體驗包",
+    tribal_subtitle: "包含：美式糯米酒釀 (1hr) ＋ 原民風好皂頭 (1hr)",
+    tribal_btn_detail: "查看影片與詳情",
+    tribal_add: "我要加購 ($1,200/人)",
+    tribal_people_label: "人數：",
+    tribal_min_warn: "(⚠️最低4人)"
   },
   en: {
     loading: "Loading...", calc_title: "🌲 Camping Fee Calculator", basic_unit: "Unit: 4 pax / 1 car / 1 tent / 1 canopy",
@@ -135,6 +141,12 @@ const TRANSLATIONS = {
     ls_rule_5: "<strong>📅 Booking Restriction:</strong> This plan is not available during Lunar New Year. Orders spanning CNY will be charged at standard rates.",
     bar_title: " Affiliated Bar 🍹 Toen Kaijyu Hookah Bar",
     bar_desc: "As night falls, the campsite transforms into Dulan's most chill corner.<br>Whether it's cocktails or a sky full of stars, we'll be here waiting for you.",
+    tribal_title: "<i class='fas fa-leaf'></i> Add-on Tour: Tribal Slow Life 3D2N Experience Package",
+    tribal_subtitle: "Includes: Glutinous Rice Millet Wine Brewing (1hr) + Indigenous Handmade Soap (1hr)",
+    tribal_btn_detail: "Watch Video & Details",
+    tribal_add: "Add to Order ($1,200/person)",
+    tribal_people_label: "Persons:",
+    tribal_min_warn: "(⚠️ Min. 4 people)",
     guest_label_name: "Person {n} Name:", guest_label_type: "Person {n} Type:", guest_placeholder: "Name for unit {n}"
   },
   jp: {
@@ -190,6 +202,12 @@ const TRANSLATIONS = {
     ls_rule_5: "<strong>📅 予約制限：</strong> 旧正月期間はこのプランをご利用いただけません。旧正月を含む予約は通常料金で計算されます。",
     bar_title: " 併設バー 🍹 吐煙怪獸水煙酒吧 (Toen Kaijyu Bar)",
     bar_desc: "夜が更けると、キャンプ場は都蘭で最もチルな場所に変わります。<br>カクテルでも星空の下でも、私たちはここでお待ちしています。",
+    tribal_title: "<i class='fas fa-leaf'></i> オプションツアー：部族スローライフ 3日2泊体験パック",
+    tribal_subtitle: "含む：もち米でミレット酒醸造体験 (1時間) ＋ 先住民風手作り石鹸 (1時間)",
+    tribal_btn_detail: "動画と詳細を見る",
+    tribal_add: "追加購入 ($1,200/人)",
+    tribal_people_label: "人数：",
+    tribal_min_warn: "(⚠️最低4名)",
     guest_label_name: "第{n}番目の代表者名：", guest_label_type: "第{n}番目のタイプ：", guest_placeholder: "第{n}番目の代表者名を入力"
   }
 };
