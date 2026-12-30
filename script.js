@@ -86,7 +86,17 @@ const TRANSLATIONS = {
     tribal_btn_detail: "查看影片與詳情",
     tribal_add: "我要加購 ($1,200/人)",
     tribal_people_label: "人數：",
-    tribal_min_warn: "(⚠️最低4人)"
+    tribal_min_warn: "(⚠️最低4人)",
+    modal_subtitle: "部落慢活・三天兩夜露營體驗包",
+    modal_badge: "都蘭深度之旅",
+    modal_section_title: "部落文化體驗包內容",
+    modal_per_person: "/ 人",
+    modal_item1_title: "美式糯米酒釀 (1hr)",
+    modal_item1_desc: "全國首家認證傳統酒釀，親手體驗部落微醺文化，品嚐最純粹の糯米香甜。",
+    modal_item2_title: "原民風好皂頭 (1hr)",
+    modal_item2_desc: "運用傳統植物元素製作抗菌手工皂，帶走屬於都蘭的天然香氣。",
+    modal_footer_note: "⚠️ 4人以上才開團 | 需提前 7 天預約<br>台東縣都蘭營區・錄托邦部落慢活",
+    modal_btn_book: "我了解了，前往加購"
   },
   en: {
     loading: "Loading...", calc_title: "🌲 Camping Fee Calculator", basic_unit: "Unit: 4 pax / 1 car / 1 tent / 1 canopy",
@@ -147,6 +157,16 @@ const TRANSLATIONS = {
     tribal_add: "Add to Order ($1,200/person)",
     tribal_people_label: "Persons:",
     tribal_min_warn: "(⚠️ Min. 4 people)",
+    modal_subtitle: "Tribal Slow Life · 3 Days 2 Nights Camping Experience",
+    modal_badge: "Dulan Deep Experience",
+    modal_section_title: "Tribal Culture Experience Package",
+    modal_per_person: "/ person",
+    modal_item1_title: "Glutinous Rice Millet Wine Brewing (1hr)",
+    modal_item1_desc: "Taiwan's first certified traditional rice wine brewing experience. Feel the tribe's culture firsthand and taste the purest sweetness of glutinous rice.",
+    modal_item2_title: "Indigenous Handmade Soap (1hr)",
+    modal_item2_desc: "Craft antibacterial handmade soap using traditional plant ingredients and take home the natural fragrance of Dulan.",
+    modal_footer_note: "⚠️ Min. 4 people | Book at least 7 days in advance<br>Dulan, Taitung · Lutopia Tribal Slow Life",
+    modal_btn_book: "Got it, Add to Order",
     guest_label_name: "Person {n} Name:", guest_label_type: "Person {n} Type:", guest_placeholder: "Name for unit {n}"
   },
   jp: {
@@ -208,6 +228,16 @@ const TRANSLATIONS = {
     tribal_add: "追加購入 ($1,200/人)",
     tribal_people_label: "人数：",
     tribal_min_warn: "(⚠️最低4名)",
+    modal_subtitle: "部族スローライフ・3日2泊キャンプ体験パック",
+    modal_badge: "都蘭ディープツアー",
+    modal_section_title: "部族文化体験パッケージ内容",
+    modal_per_person: "/ 名",
+    modal_item1_title: "もち米ミレット酒醸造体験 (1時間)",
+    modal_item1_desc: "台湾初の認定伝統酒醸造体験。部族の文化を直接体験し、もち米の純粋な甘さを味わってください。",
+    modal_item2_title: "先住民風手作り石鹸 (1時間)",
+    modal_item2_desc: "伝統的な植物素材で抗菌手作り石鹸を作り、都蘭の自然な香りをお土産にどうぞ。",
+    modal_footer_note: "⚠️ 最低4名様から | 7日前までにご予約ください<br>台東県都蘭キャンプ場・錄托邦部族スローライフ",
+    modal_btn_book: "了解しました、追加購入へ",
     guest_label_name: "第{n}番目の代表者名：", guest_label_type: "第{n}番目のタイプ：", guest_placeholder: "第{n}番目の代表者名を入力"
   }
 };
