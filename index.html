@@ -27,6 +27,35 @@
         .rule-card { background: #fdfefe; border: 1px solid #eee; border-radius: 8px; padding: 20px; }
         .camp-card { display: flex; flex-direction: column; background: white; border: 1px solid #eee; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
         .card-body { padding: 15px; flex-grow: 1; display: flex; flex-direction: column; justify-content: flex-end; }
+
+        /* ── 手機版優化 ── */
+        @media (max-width: 768px) {
+            body { padding-top: 38px; }
+
+            /* Header 垂直堆疊 */
+            .site-header { flex-direction: column; align-items: center; padding: 12px 15px; gap: 8px; text-align: center; }
+            .logo-container { width: 100%; justify-content: center; }
+            .brand-name h1 { font-size: 1rem; text-align: center; }
+            .brand-zh { font-size: 1.3rem; }
+            .brand-name p { letter-spacing: .15em; font-size: .75rem; text-align: center; }
+
+            /* 中間夜市集公告 */
+            .header-center { width: 100%; min-width: unset; font-size: .88rem; padding: 0; }
+
+            /* 社群 & 語言按鈕 */
+            .social-links { width: 100%; justify-content: center; margin-top: 4px; gap: 6px; flex-wrap: wrap; }
+            .lang-switch { margin-left: 0; order: -1; }
+            .social-btn { padding: 6px 9px; font-size: .78rem; }
+            .lang-btn { padding: 4px 8px; font-size: .75rem; }
+
+            /* 主內容 padding 收緊 */
+            .main-wrapper { padding: 12px; }
+            .calculator-container { padding: 15px; min-width: unset; }
+
+            /* 長住專案表格 */
+            .price-table { font-size: .78rem; }
+            .price-table td, .price-table th { padding: 5px 4px; }
+        }
     </style>
 </head>
 <body>
