@@ -11,9 +11,9 @@ const MANUAL_BLOCKED_DATES = [
   "2026-12-30", "2027-01-02"
 ];
 
-// ⚠️ 請確認這是您最新的網址
 const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwE4JzNMfmaLDF997ZphXIZklweAqwkKiij-jueG_AhQHGuiV1mAHaUG70zt2RLWpjo7g/exec";
 const EASYCAMP_GAS_URL = "https://script.google.com/macros/s/AKfycbwvrV8anZ5kT0coC2MVoy-W8fpPJJACHhcMv-1e0cHoXHMt6mMeWXo-Enta0ECu61ubug/exec";
+const API_TOKEN = "LtpCamp#2027!Dln";
 
 // ==========================================
 // 🛠️ 1. 系統優化工具函數 (Utility Functions)
@@ -946,7 +946,7 @@ function submitOrder() {
   const orderData = {
     name: name, phone: phone, line: line, dateRange: document.getElementById('dateRange').value,
     itemDetails: details, totalPrice: document.getElementById('finalTotal').innerText, note: noteCombined, last5: last5,
-    type: typeValue, nights: nightsVal, qty: qty
+    type: typeValue, nights: nightsVal, qty: qty, _token: API_TOKEN
   };
 
   fetch(GOOGLE_SCRIPT_URL, { method: "POST", body: JSON.stringify(orderData), headers: { "Content-Type": "text/plain" } })
