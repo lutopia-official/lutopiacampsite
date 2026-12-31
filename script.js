@@ -4,7 +4,7 @@
 let currentLang = 'zh';
 let selectedDates = []; 
 
-let GLOBAL_BLOCKED_DATA = { full: [], starcraft: [], dt392: [], room: [] };
+let GLOBAL_BLOCKED_DATA = { full: [], camping: [], starcraft: [], dt392: [], room: [], pkg_blocked: [] };
 
 // 手動封鎖日期（格式 "YYYY-MM-DD"），這些日期所有類型都無法訂
 const MANUAL_BLOCKED_DATES = [
@@ -390,10 +390,14 @@ try {
       onChange: function (dates) {
         if (dates.length === 2) {
           const type = document.getElementById('campType').value;
+          const _SHARED = ['tent','car','moto','solo','camper','car_bed_vip'];
           let blocked = [...(GLOBAL_BLOCKED_DATA.full || [])];
-          if (type === 'starcraft') blocked = blocked.concat(GLOBAL_BLOCKED_DATA.starcraft || []);
+          if (_SHARED.includes(type)) blocked = blocked.concat(GLOBAL_BLOCKED_DATA.camping || []);
+          else if (type === 'starcraft') blocked = blocked.concat(GLOBAL_BLOCKED_DATA.starcraft || []);
           else if (type === 'dt392') blocked = blocked.concat(GLOBAL_BLOCKED_DATA.dt392 || []);
           else if (type === 'room') blocked = blocked.concat(GLOBAL_BLOCKED_DATA.room || []);
+          else if (type === 'full_all') blocked = blocked.concat(GLOBAL_BLOCKED_DATA.pkg_blocked || [], GLOBAL_BLOCKED_DATA.room || []);
+          else if (type === 'full_basic' || type === 'full_vans') blocked = blocked.concat(GLOBAL_BLOCKED_DATA.pkg_blocked || []);
           if (blocked.length > 0) {
             const blockedSet = new Set(blocked);
             let cur = new Date(dates[0].getFullYear(), dates[0].getMonth(), dates[0].getDate());
@@ -563,11 +567,14 @@ function updateCalendarBlocking() {
   if (!pickerElement || !pickerElement._flatpickr) return;
   const picker = pickerElement._flatpickr;
 
+  const _SHARED_TYPES = ['tent','car','moto','solo','camper','car_bed_vip'];
   let dateStrings = [...(GLOBAL_BLOCKED_DATA.full || [])];
-  if (type === 'starcraft') dateStrings = dateStrings.concat(GLOBAL_BLOCKED_DATA.starcraft || []);
+  if (_SHARED_TYPES.includes(type)) dateStrings = dateStrings.concat(GLOBAL_BLOCKED_DATA.camping || []);
+  else if (type === 'starcraft') dateStrings = dateStrings.concat(GLOBAL_BLOCKED_DATA.starcraft || []);
   else if (type === 'dt392') dateStrings = dateStrings.concat(GLOBAL_BLOCKED_DATA.dt392 || []);
   else if (type === 'room') dateStrings = dateStrings.concat(GLOBAL_BLOCKED_DATA.room || []);
-  else if (type && type.includes('full')) dateStrings = dateStrings.concat(GLOBAL_BLOCKED_DATA.starcraft || [], GLOBAL_BLOCKED_DATA.dt392 || [], GLOBAL_BLOCKED_DATA.room || []);
+  else if (type === 'full_all') dateStrings = dateStrings.concat(GLOBAL_BLOCKED_DATA.pkg_blocked || [], GLOBAL_BLOCKED_DATA.room || []);
+  else if (type === 'full_basic' || type === 'full_vans') dateStrings = dateStrings.concat(GLOBAL_BLOCKED_DATA.pkg_blocked || []);
   // 轉為本地 Date 物件，避免 UTC 字串造成時區偏移（台灣 UTC+8 會差一天）
   const datesToDisable = dateStrings.map(s => { const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d); });
   picker.set('disable', datesToDisable);
