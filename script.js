@@ -473,8 +473,6 @@ const CAMPING_CONFIG = {
   full_all: { rates: { weekday: 13000, weekend: 18000, holiday: 20000, cny: 20000 }, discountType: "full_venue_promo" },
   venue_hourly: { type: "venue_hourly", weekdayRates: { '3hr': 3000, '5hr': 4500, '6hr': 6000, '8hr': 7500, 'day': 12000 }, holidayRates: { '3hr': 4500, '5hr': null, '6hr': 5500, '8hr': 7000, 'day': 15000 } },
   bicycle: { type: "bicycle", rates: { '2hr': 150, '4hr': 250, 'day': 400, '24hr': 600, '15day': 2500, '30day': 3500 } },
-  bbq_grill:  { type: "inquiry" },
-  bbq_supply: { type: "inquiry" }
 };
 
 const TYPE_RULES = {
@@ -497,17 +495,16 @@ function toggleInputs() {
 
   // 隱藏區塊
   hideElements([
-      'nightsBlock', 'rentalDurationBlock', 'bikeBlock', 'inquiryBlock', 'extraOptions',
+      'nightsBlock', 'rentalDurationBlock', 'bikeBlock', 'extraOptions',
       'addonBlock', 'unitNotice', 'policyNotice', 'campingRules',
-      'carBedBlock', 'rowRush', 'rowAC', 'rowAddons'
+      'carBedBlock', 'rowRush', 'rowAC', 'rowAddons', 'bbqServiceBlock'
   ]);
 
   if (!type || type === "") { hideResult(); showElements(['campingRules']); return; }
 
-  const INQUIRY_TYPES = ['bbq_grill', 'bbq_supply'];
+  showElements(['bbqServiceBlock']);
   if (type === 'venue_hourly') { showElements(['rentalDurationBlock']); }
   else if (type === 'bicycle') { showElements(['bikeBlock']); }
-  else if (INQUIRY_TYPES.includes(type)) { showElements(['inquiryBlock']); hideResult(); return; }
   else {
     showElements(['nightsBlock', 'campingRules', 'policyNotice']);
     
@@ -875,7 +872,7 @@ function calculateTotal() {
 function submitOrder() {
   // 修復 9: 驗證日期是否已選取
   const currentTranslations = TRANSLATIONS[currentLang] || TRANSLATIONS['zh'];
-  if (selectedDates.length < 1 && !['bicycle', 'venue_hourly', 'bbq_grill', 'bbq_supply'].includes(document.getElementById('campType').value)) {
+  if (selectedDates.length < 1 && !['bicycle', 'venue_hourly'].includes(document.getElementById('campType').value)) {
       alert(currentTranslations.alert_select_date || "⚠️ 請先選擇預約日期！"); return;
   }
 
@@ -902,9 +899,7 @@ function submitOrder() {
     qty = parseInt(document.getElementById('unitQty').value);
   }
 
-  if (['bbq_grill', 'bbq_supply'].includes(typeValue)) {
-    // inquiry: no date required
-  } else if (['bicycle', 'venue_hourly'].includes(typeValue)) {
+  if (['bicycle', 'venue_hourly'].includes(typeValue)) {
     const schemeId = typeValue === 'bicycle' ? 'bikeScheme' : 'rentalScheme';
     details += ` / 方案:${document.getElementById(schemeId).options[document.getElementById(schemeId).selectedIndex].text}`;
   } else {
@@ -943,16 +938,20 @@ function submitOrder() {
 
   if (visitTime) details += ` / 預計時間:${visitTime}`;
 
+  const bbqGrillCb = document.getElementById('addBbqGrill');
+  const bbqSupplyCb = document.getElementById('addBbqSupply');
+  if (bbqGrillCb && bbqGrillCb.checked) details += ' / ➕🔥代烤服務(私訊報價)';
+  if (bbqSupplyCb && bbqSupplyCb.checked) details += ' / ➕🥩食材代購(私訊報價)';
+
   const btn = document.getElementById('submitBtn');
   const originalText = btn.innerText; btn.innerText = "⏳ 處理中..."; btn.disabled = true;
   const last5 = document.getElementById('last5').value.trim(); 
   const noteCombined = (last5 ? `[末五碼:${last5}] ` : "") + note;
 
   const nightsVal = document.getElementById('nights') ? document.getElementById('nights').value : 0;
-  const isInquiry = ['bbq_grill', 'bbq_supply'].includes(typeValue);
   const orderData = {
     name: name, phone: phone, line: line, dateRange: document.getElementById('dateRange').value,
-    itemDetails: details, totalPrice: isInquiry ? "私訊詢問" : document.getElementById('finalTotal').innerText, note: noteCombined, last5: last5,
+    itemDetails: details, totalPrice: document.getElementById('finalTotal').innerText, note: noteCombined, last5: last5,
     type: typeValue, nights: nightsVal, qty: qty, _token: API_TOKEN
   };
 

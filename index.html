@@ -173,8 +173,6 @@
                         </optgroup>
                         <optgroup label="🚲 周邊服務 (Services)" data-i18n-label="group_bike">
                             <option value="bicycle" data-i18n="opt_bicycle">單車租借 (Bicycle Rental)</option>
-                            <option value="bbq_grill" data-i18n="opt_bbq_grill">🔥 代烤服務</option>
-                            <option value="bbq_supply" data-i18n="opt_bbq_supply">🥩 烤肉食材代購</option>
                         </optgroup>
                     </select>
                 </div>
@@ -249,8 +247,11 @@
                 <div id="rentalDurationBlock" class="hidden"><div class="form-group"><label for="rentalScheme" data-i18n="label_rental_scheme">租借時數方案：</label><select id="rentalScheme" onchange="calculateTotal()"><option value="3hr">3hr</option><option value="5hr">5hr</option><option value="6hr">6hr</option><option value="8hr">8hr</option><option value="day">Full Day</option></select></div></div>
                 <div id="bikeBlock" class="hidden"><div class="form-group two-col"><div><label for="bikeQty" data-i18n="label_bike_qty">租借數量 (台)：</label><input type="number" id="bikeQty" value="1" min="1" max="20" onchange="calculateTotal()"></div><div><label for="bikeScheme" data-i18n="label_bike_scheme">租借方案：</label><select id="bikeScheme" onchange="calculateTotal()"><option value="2hr">2hr ($150)</option><option value="4hr">4hr ($250)</option><option value="day">Day ($400)</option><option value="24hr">24H ($600)</option><option value="15day">15 Days ($2,500)</option><option value="30day">30 Days ($3,500)</option></select></div></div></div>
 
-                <div id="inquiryBlock" class="hidden" style="background:#fff8e1;padding:14px 16px;border-radius:8px;border:1px solid #ffe082;margin-bottom:15px;">
-                  <p style="margin:0;font-size:0.93rem;color:#795548;" data-i18n="inquiry_note">💬 此服務費用依需求而定，送出詢問後店主將私訊報價，請於備註說明需求。</p>
+                <div id="bbqServiceBlock" class="hidden" style="background:#fff3e0;padding:12px 16px;border-radius:8px;border:1px solid #ffcc80;margin-bottom:15px;">
+                  <p style="margin:0 0 10px 0;font-size:0.9rem;font-weight:600;color:#e65100;">🍖 加購服務（可勾選加入訂單）</p>
+                  <label style="display:flex;align-items:center;gap:8px;margin-bottom:8px;font-size:0.93rem;cursor:pointer;"><input type="checkbox" id="addBbqGrill"> 🔥 代烤服務</label>
+                  <label style="display:flex;align-items:center;gap:8px;font-size:0.93rem;cursor:pointer;"><input type="checkbox" id="addBbqSupply"> 🥩 烤肉食材代購</label>
+                  <p style="margin:8px 0 0 0;font-size:0.82rem;color:#795548;">💬 費用依需求報價，送出後店主將私訊確認細節</p>
                 </div>
 
                 <div id="addonBlock" class="hidden" style="background: #f8f9fa; padding: 15px; border-radius: 8px; margin-bottom: 15px; border: 1px dashed #ced4da;">
@@ -1054,8 +1055,6 @@
       full_all: { rates: { weekday: 13000, weekend: 18000, holiday: 20000, cny: 20000 }, discountType: "full_venue_promo" },
       venue_hourly: { type: "venue_hourly", weekdayRates: { '3hr': 3000, '5hr': 4500, '6hr': 6000, '8hr': 7500, 'day': 12000 }, holidayRates: { '3hr': 4500, '5hr': null, '6hr': 5500, '8hr': 7000, 'day': 15000 } },
       bicycle: { type: "bicycle", rates: { '2hr': 150, '4hr': 250, 'day': 400, '24hr': 600, '15day': 2500, '30day': 3500 } },
-      bbq_grill:  { type: "inquiry" },
-      bbq_supply: { type: "inquiry" }
     };
 
     const TYPE_RULES = {
@@ -1077,17 +1076,16 @@
       if (!unitQtySelect.value) { unitQtySelect.value = 1; }
 
       hideElements([
-          'nightsBlock', 'rentalDurationBlock', 'bikeBlock', 'inquiryBlock', 'extraOptions',
+          'nightsBlock', 'rentalDurationBlock', 'bikeBlock', 'extraOptions',
           'addonBlock', 'unitNotice', 'policyNotice', 'campingRules',
-          'carBedBlock', 'rowRush', 'rowAC', 'rowAddons'
+          'carBedBlock', 'rowRush', 'rowAC', 'rowAddons', 'bbqServiceBlock'
       ]);
 
       if (!type || type === "") { hideResult(); showElements(['campingRules']); return; }
 
-      const INQUIRY_TYPES = ['bbq_grill', 'bbq_supply'];
+      showElements(['bbqServiceBlock']);
       if (type === 'venue_hourly') { showElements(['rentalDurationBlock']); }
       else if (type === 'bicycle') { showElements(['bikeBlock']); }
-      else if (INQUIRY_TYPES.includes(type)) { showElements(['inquiryBlock']); hideResult(); return; } 
       else {
         showElements(['nightsBlock', 'campingRules', 'policyNotice']);
         
@@ -1434,7 +1432,7 @@
 
     function submitOrder() {
       const currentTranslations = TRANSLATIONS[currentLang] || TRANSLATIONS['zh'];
-      if (selectedDates.length < 1 && !['bicycle', 'venue_hourly', 'bbq_grill', 'bbq_supply'].includes(document.getElementById('campType').value)) {
+      if (selectedDates.length < 1 && !['bicycle', 'venue_hourly'].includes(document.getElementById('campType').value)) {
           alert(currentTranslations.alert_select_date || "⚠️ 請先選擇預約日期！"); return;
       }
 
@@ -1461,9 +1459,7 @@
         qty = parseInt(document.getElementById('unitQty').value);
       }
 
-      if (['bbq_grill', 'bbq_supply'].includes(typeValue)) {
-        // inquiry: no date required, price = 私訊詢問
-      } else if (['bicycle', 'venue_hourly'].includes(typeValue)) {
+      if (['bicycle', 'venue_hourly'].includes(typeValue)) {
         const schemeId = typeValue === 'bicycle' ? 'bikeScheme' : 'rentalScheme';
         details += ` / 方案:${document.getElementById(schemeId).options[document.getElementById(schemeId).selectedIndex].text}`;
       } else {
@@ -1502,6 +1498,11 @@
 
       if (visitTime) details += ` / 預計時間:${visitTime}`;
 
+      const bbqGrillCb = document.getElementById('addBbqGrill');
+      const bbqSupplyCb = document.getElementById('addBbqSupply');
+      if (bbqGrillCb && bbqGrillCb.checked) details += ' / ➕🔥代烤服務(私訊報價)';
+      if (bbqSupplyCb && bbqSupplyCb.checked) details += ' / ➕🥩食材代購(私訊報價)';
+
       const btn = document.getElementById('submitBtn');
       const originalText = btn.innerText; btn.innerText = "⏳ 處理中..."; btn.disabled = true;
       const last5 = document.getElementById('last5').value.trim(); 
@@ -1509,10 +1510,9 @@
 
       const nightsVal = document.getElementById('nights').value || 0;
       const qtyVal = !document.getElementById('qtyBlock').classList.contains('hidden') ? (parseInt(document.getElementById('unitQty').value) || 1) : 1;
-      const isInquiry = ['bbq_grill', 'bbq_supply'].includes(typeValue);
       const orderData = {
         name: name, phone: phone, line: line, dateRange: document.getElementById('dateRange').value,
-        itemDetails: details, totalPrice: isInquiry ? "私訊詢問" : document.getElementById('finalTotal').innerText,
+        itemDetails: details, totalPrice: document.getElementById('finalTotal').innerText,
         nights: nightsVal, qty: qtyVal, note: noteCombined, last5: last5, type: typeValue,
         _token: API_TOKEN
       };
