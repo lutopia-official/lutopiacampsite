@@ -940,7 +940,10 @@ function submitOrder() {
 
   const bbqGrillCb = document.getElementById('addBbqGrill');
   const bbqSupplyCb = document.getElementById('addBbqSupply');
-  if (bbqGrillCb && bbqGrillCb.checked) details += ' / ➕🔥代烤服務(私訊報價)';
+  if (bbqGrillCb && bbqGrillCb.checked) {
+    const pkg = document.querySelector('input[name="bbqPackage"]:checked');
+    details += ' / ➕🔥代烤服務(' + (pkg ? pkg.value : '洽詢報價') + ')';
+  }
   if (bbqSupplyCb && bbqSupplyCb.checked) details += ' / ➕🥩食材代購(私訊報價)';
 
   const btn = document.getElementById('submitBtn');
@@ -983,6 +986,14 @@ function openLineApp(formData) {
 }
 
 function hideResult() { hideElements(['resultBox']); }
+
+function toggleBbqOptions() {
+  const cb = document.getElementById('addBbqGrill');
+  const opts = document.getElementById('bbqGrillOptions');
+  if (!opts) return;
+  opts.style.display = cb.checked ? 'block' : 'none';
+  if (!cb.checked) document.querySelectorAll('input[name="bbqPackage"]').forEach(r => r.checked = false);
+}
 
 function resetForm() {
   const flatpickrEl = document.querySelector("#dateRange");

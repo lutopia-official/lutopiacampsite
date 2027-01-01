@@ -252,7 +252,17 @@
                     <p style="margin:0;font-size:0.9rem;font-weight:600;color:#e65100;">🍖 加購燒烤服務</p>
                     <span style="font-size:0.72rem;color:#1a237e;font-weight:700;background:rgba(26,35,126,.1);padding:2px 9px;border-radius:10px;letter-spacing:.04em;">老四の燒烤</span>
                   </div>
-                  <label style="display:flex;align-items:center;gap:8px;margin-bottom:8px;font-size:0.93rem;cursor:pointer;"><input type="checkbox" id="addBbqGrill"> 🔥 代烤服務</label>
+                  <label style="display:flex;align-items:center;gap:8px;margin-bottom:4px;font-size:0.93rem;cursor:pointer;"><input type="checkbox" id="addBbqGrill" onchange="toggleBbqOptions()"> 🔥 代烤服務</label>
+                  <div id="bbqGrillOptions" style="display:none;margin-bottom:8px;padding:10px 12px;background:rgba(26,35,126,.06);border-radius:8px;border:1px solid rgba(26,35,126,.15);">
+                    <p style="margin:0 0 8px 0;font-size:0.8rem;font-weight:600;color:#1a237e;">選擇人數方案：</p>
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px;">
+                      <label style="display:flex;flex-direction:column;gap:2px;font-size:0.83rem;cursor:pointer;background:white;border:1px solid #ddd;border-radius:6px;padding:8px 10px;"><span><input type="radio" name="bbqPackage" value="15~20人 / 19,000元" style="margin-right:4px;"> 15 ～ 20 人</span><span style="color:#b71c1c;font-weight:800;font-size:0.95rem;padding-left:18px;">19,000 元</span></label>
+                      <label style="display:flex;flex-direction:column;gap:2px;font-size:0.83rem;cursor:pointer;background:white;border:1px solid #ddd;border-radius:6px;padding:8px 10px;"><span><input type="radio" name="bbqPackage" value="20~30人 / 25,000元" style="margin-right:4px;"> 20 ～ 30 人</span><span style="color:#b71c1c;font-weight:800;font-size:0.95rem;padding-left:18px;">25,000 元</span></label>
+                      <label style="display:flex;flex-direction:column;gap:2px;font-size:0.83rem;cursor:pointer;background:white;border:1px solid #ddd;border-radius:6px;padding:8px 10px;"><span><input type="radio" name="bbqPackage" value="30~40人 / 29,000元" style="margin-right:4px;"> 30 ～ 40 人</span><span style="color:#b71c1c;font-weight:800;font-size:0.95rem;padding-left:18px;">29,000 元</span></label>
+                      <label style="display:flex;flex-direction:column;gap:2px;font-size:0.83rem;cursor:pointer;background:white;border:1px solid #ddd;border-radius:6px;padding:8px 10px;"><span><input type="radio" name="bbqPackage" value="40~50人 / 35,000元" style="margin-right:4px;"> 40 ～ 50 人</span><span style="color:#b71c1c;font-weight:800;font-size:0.95rem;padding-left:18px;">35,000 元</span></label>
+                    </div>
+                    <label style="display:flex;align-items:center;gap:6px;font-size:0.83rem;cursor:pointer;background:white;border:1px solid #ddd;border-radius:6px;padding:8px 10px;"><input type="radio" name="bbqPackage" value="其他人數，洽詢報價"> 其他人數，洽詢報價</label>
+                  </div>
                   <label style="display:flex;align-items:center;gap:8px;font-size:0.93rem;cursor:pointer;"><input type="checkbox" id="addBbqSupply"> 🥩 烤肉食材代購</label>
                   <p style="margin:8px 0 0 0;font-size:0.82rem;color:#795548;">💬 由老四の燒烤提供，費用依需求報價，勾選後店主將聯繫您確認細節</p>
                 </div>
@@ -511,6 +521,7 @@
         <div class="wide-layout" style="margin-bottom:24px;">
             <div style="background:linear-gradient(145deg,#1a237e 0%,#283593 60%,#1565c0 100%);border-radius:16px;padding:28px 20px;color:white;box-shadow:0 6px 24px rgba(26,35,126,.35);">
                 <div style="text-align:center;margin-bottom:22px;">
+                    <img src="fourthsbbq_logo.jpg" alt="老四の燒烤 Fourth's BBQ" style="width:130px;height:130px;object-fit:cover;border-radius:50%;border:3px solid rgba(255,255,255,.35);margin-bottom:12px;box-shadow:0 4px 16px rgba(0,0,0,.35);">
                     <p style="margin:0 0 4px 0;font-size:0.75rem;letter-spacing:.18em;opacity:.65;text-transform:uppercase;">合作品牌</p>
                     <h2 style="margin:0 0 4px 0;font-size:2rem;font-weight:900;letter-spacing:.06em;border:none;color:white;">老四の燒烤</h2>
                     <p style="margin:0;font-size:0.88rem;opacity:.75;letter-spacing:.1em;">Fourth's BBQ · Professional BBQ Catering</p>
@@ -1550,7 +1561,10 @@
 
       const bbqGrillCb = document.getElementById('addBbqGrill');
       const bbqSupplyCb = document.getElementById('addBbqSupply');
-      if (bbqGrillCb && bbqGrillCb.checked) details += ' / ➕🔥代烤服務(私訊報價)';
+      if (bbqGrillCb && bbqGrillCb.checked) {
+        const pkg = document.querySelector('input[name="bbqPackage"]:checked');
+        details += ' / ➕🔥代烤服務(' + (pkg ? pkg.value : '洽詢報價') + ')';
+      }
       if (bbqSupplyCb && bbqSupplyCb.checked) details += ' / ➕🥩食材代購(私訊報價)';
 
       const btn = document.getElementById('submitBtn');
@@ -1595,6 +1609,14 @@
     }
 
     function hideResult() { hideElements(['resultBox']); }
+
+    function toggleBbqOptions() {
+      const cb = document.getElementById('addBbqGrill');
+      const opts = document.getElementById('bbqGrillOptions');
+      if (!opts) return;
+      opts.style.display = cb.checked ? 'block' : 'none';
+      if (!cb.checked) document.querySelectorAll('input[name="bbqPackage"]').forEach(r => r.checked = false);
+    }
 
     function resetForm() {
       const flatpickrEl = document.querySelector("#dateRange");
